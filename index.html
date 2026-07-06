@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pl">
+<!-- lead: test klient -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayview - dom wakacyjny z widokiem na morze, Benalmádena (Costa del Sol)</title>
+<meta name="description" content="Bayview - dom wakacyjny w zielonej urbanizacji nad Arroyo de la Miel, Benalmádena. Widok na morze, ogród, basen, kort do padla. Ocena gości 8,5/10 w Booking. Sprawdź dostępność.">
+<meta property="og:title" content="Bayview - Benalmádena, Costa del Sol">
+<meta property="og:description" content="Dom wakacyjny z widokiem na morze: ogród, basen z widokiem na zatokę, kort do padla. Ocena gości 8,5/10 w Booking.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EF; --cream-2:#F2E9DC; --sand:#E8D9C4;
+  --ink:#2A2320; --ink-2:#4B3F36; --muted:#8C8175;
+  --clay:#B05E3B; --clay-d:#8E4527; --clay-soft:rgba(176,94,59,.10);
+  --line:rgba(42,35,32,.12); --white:#fff;
+  --shadow:0 22px 60px -28px rgba(42,35,32,.45);
+  --shadow-sm:0 10px 30px -16px rgba(42,35,32,.4);
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Hanken Grotesk',system-ui,sans-serif;
+  --wrap:1180px; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.eyebrow{font-family:var(--font-body);font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay-d)}
+section{padding:88px 0}
+.muted{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:600;font-size:.96rem;padding:.85em 1.5em;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:.2s;letter-spacing:.01em}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-accent{background:var(--clay);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-accent:hover{background:var(--clay-d)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--clay);color:var(--clay-d)}
+.btn-outline-light{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-outline-light:hover{background:rgba(255,255,255,.12)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:var(--wrap);margin:0 auto}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand .name{font-family:var(--font-display);font-weight:600;font-size:1.2rem;color:#fff;transition:color .3s}
+.brand .sub{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78);transition:color .3s}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a:not(.btn){font-weight:500;font-size:.94rem;color:rgba(255,255,255,.92);transition:color .2s}
+.nav-links a:not(.btn):hover{color:#fff}
+header.scrolled{background:rgba(251,246,239,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header.scrolled .brand .name{color:var(--ink)}
+header.scrolled .brand .sub{color:var(--clay-d)}
+header.scrolled .nav-links a:not(.btn){color:var(--ink-2)}
+header.scrolled .nav-links a:not(.btn):hover{color:var(--clay-d)}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+.nav-toggle span{width:24px;height:2px;background:#fff;transition:.3s;border-radius:2px}
+header.scrolled .nav-toggle span{background:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(95deg,rgba(34,26,20,.78) 0%,rgba(34,26,20,.5) 38%,rgba(34,26,20,.12) 70%,rgba(34,26,20,.32) 100%),linear-gradient(0deg,rgba(34,26,20,.55),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:84px;padding-top:140px}
+.hero-copy{max-width:660px}
+.hero .eyebrow{color:#E9C9B4}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);font-weight:600;margin:.32em 0 .28em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero .lead{font-size:clamp(1.05rem,1.7vw,1.28rem);color:rgba(255,255,255,.94);max-width:50ch;font-weight:400}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-rating{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-weight:600;font-size:.96rem;letter-spacing:.01em}
+.hero-rating .score{background:#fff;color:var(--ink);font-family:var(--font-display);font-weight:700;padding:.18em .55em;border-radius:8px;font-size:1.02rem}
+
+/* facts strip */
+.facts{background:var(--ink);color:var(--cream)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:30px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.fact:last-child{border-right:0}
+.fact .k{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:#fff}
+.fact .v{font-size:.86rem;letter-spacing:.04em;color:rgba(251,246,239,.7);margin-top:4px}
+
+/* about split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.split-art{position:relative}
+.split-art img{border-radius:var(--r);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.split-art::before{content:"";position:absolute;left:-16px;top:-16px;width:120px;height:120px;border:2px solid var(--clay-soft);border-radius:var(--r);z-index:-1}
+.split-copy h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:.3em 0 .5em}
+.split-copy p+p{margin-top:1.05em}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.about-tags span{font-size:.84rem;font-weight:600;color:var(--clay-d);background:var(--clay-soft);padding:.45em 1em;border-radius:999px}
+
+/* section head */
+.head{max-width:640px;margin-bottom:48px}
+.head.center{margin-left:auto;margin-right:auto;text-align:center}
+.head h2{font-size:clamp(2rem,3.8vw,2.9rem);margin:.28em 0 .35em}
+.head p{color:var(--muted);font-size:1.05rem}
+
+/* gallery masonry */
+.gallery{background:var(--cream-2)}
+.masonry{columns:3;column-gap:18px}
+.tile{position:relative;margin-bottom:18px;break-inside:avoid;border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm)}
+.tile img{width:100%;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.05)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;color:#fff;font-weight:600;font-size:.96rem;background:linear-gradient(0deg,rgba(34,26,20,.82),transparent);opacity:0;transition:.3s}
+.tile:hover figcaption{opacity:1}
+
+/* amenities */
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px}
+.amen{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--white);border:1px solid var(--line);border-radius:12px;transition:.2s}
+.amen:hover{border-color:var(--clay);box-shadow:var(--shadow-sm)}
+.amen .ic{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;background:var(--clay-soft);border-radius:10px;color:var(--clay-d)}
+.amen .ic svg{width:22px;height:22px}
+.amen b{font-weight:600;font-size:.98rem}
+.amen small{display:block;color:var(--muted);font-size:.82rem;font-weight:400;margin-top:1px}
+
+/* location */
+.location{background:var(--cream-2)}
+.loc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.loc-map iframe{width:100%;height:420px;border:0;border-radius:var(--r);box-shadow:var(--shadow);filter:saturate(.95)}
+.loc-list{list-style:none}
+.loc-list li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.loc-list li:first-child{padding-top:0}
+.loc-list .place{font-weight:600;font-size:1.02rem}
+.loc-list .place small{display:block;color:var(--muted);font-weight:400;font-size:.84rem}
+.loc-list .dist{color:var(--clay-d);font-weight:600;white-space:nowrap;font-size:.92rem}
+.loc-note{margin-top:24px;font-size:.92rem;color:var(--muted)}
+
+/* reviews */
+.reviews{background:var(--ink);color:var(--cream)}
+.reviews .head h2{color:#fff}
+.reviews .head p{color:rgba(251,246,239,.72)}
+.rev-grid{display:grid;grid-template-columns:minmax(0,380px);justify-content:center;gap:24px}
+.rev-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:34px 28px;text-align:center}
+.rev-card .big{font-family:var(--font-display);font-size:3.2rem;font-weight:700;color:#fff;line-height:1}
+.rev-card .scale{color:#E9C9B4;font-size:1rem;font-weight:600;margin-top:2px}
+.rev-card .lab{margin-top:14px;font-weight:600;letter-spacing:.02em}
+.rev-card .sub{color:rgba(251,246,239,.66);font-size:.9rem;margin-top:4px}
+.rev-foot{text-align:center;margin-top:40px;color:rgba(251,246,239,.8);font-size:1.02rem;max-width:60ch;margin-left:auto;margin-right:auto}
+
+/* reservation CTA */
+.book{background:radial-gradient(circle at 80% 0%,var(--sand),transparent 55%),var(--cream)}
+.book-card{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(36px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.book-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--clay),var(--clay-d))}
+.book-card h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.35em}
+.book-card>p{color:var(--ink-2);max-width:54ch;margin:0 auto 32px;font-size:1.08rem}
+.book-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.book-actions .btn{font-size:1.02rem;padding:1em 1.8em}
+.book-direct{margin-top:26px;font-size:.95rem;color:var(--muted)}
+.book-direct b{color:var(--clay-d)}
+
+/* contact + footer */
+.contact .split{align-items:start}
+.contact-info{list-style:none}
+.contact-info li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact-info .ic{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;background:var(--clay-soft);border-radius:10px;color:var(--clay-d)}
+.contact-info .ic svg{width:20px;height:20px}
+.contact-info .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.contact-info .val{font-weight:600;font-size:1.05rem}
+footer{background:var(--ink);color:rgba(251,246,239,.66);padding:54px 0 30px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand .name{font-family:var(--font-display);font-size:1.4rem;color:#fff;font-weight:600}
+.foot-brand p{max-width:42ch;margin-top:8px;font-size:.92rem}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap}
+.foot-links a{font-size:.92rem;color:rgba(251,246,239,.8)}
+.foot-links a:hover{color:#fff}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:24px;font-size:.84rem}
+
+/* sticky mobile reserve */
+.sticky-reserve{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px;gap:10px;background:rgba(251,246,239,.96);backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--line)}
+.sticky-reserve .btn{flex:1;justify-content:center;font-size:.95rem;padding:.85em}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(20,15,11,.92);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:90vh;border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:20px;right:26px;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer;opacity:.85}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .split,.loc-grid{grid-template-columns:1fr;gap:36px}
+  .masonry{columns:2}
+  .amen-grid{grid-template-columns:repeat(2,1fr)}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(2){border-right:0}
+  .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid rgba(255,255,255,.1)}
+}
+@media(max-width:680px){
+  section{padding:64px 0}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(82vw,320px);background:var(--cream);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px;transform:translateX(100%);transition:transform .3s;box-shadow:var(--shadow)}
+  .nav-links.open{transform:none}
+  .nav-links a:not(.btn){color:var(--ink-2)!important;font-size:1.1rem}
+  .nav-toggle{display:flex}
+  .nav-links .btn{width:100%;justify-content:center}
+  .masonry{columns:1}
+  .amen-grid{grid-template-columns:1fr}
+  .hero .wrap{padding-bottom:108px}
+  .sticky-reserve{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="name">Bayview</span>
+      <span class="sub">Benalmádena · Costa del Sol</span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#obiekt">O domu</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#udogodnienia">Udogodnienia</a>
+      <a href="#lokalizacja">Lokalizacja</a>
+      <a href="#opinie">Opinie</a>
+      <a class="btn btn-accent" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">Sprawdź dostępność</a>
+    </nav>
+    <button class="nav-toggle" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="Taras z leżakami i widokiem na morze oraz białe wille na wzgórzu">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Dom wakacyjny · Arroyo de la Miel</span>
+      <h1>Zatrzymaj się z widokiem na zatokę</h1>
+      <p class="lead">Bayview to dom wakacyjny w zielonej urbanizacji nad Arroyo de la Miel - z ogrodem, basenem i balkonem, z którego widać morze i całe wybrzeże Benalmádeny.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">Sprawdź dostępność <span class="arr">→</span></a>
+        <a class="btn btn-outline-light" href="#galeria">Zobacz wnętrza</a>
+      </div>
+      <div class="hero-rating">
+        <span class="score">8,5</span>
+        <span>Ocena gości w Booking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts" style="padding:0">
+  <div class="wrap">
+    <div class="fact"><div class="k">8,5/10</div><div class="v">ocena gości w Booking</div></div>
+    <div class="fact"><div class="k">Widok</div><div class="v">na morze z balkonu i basenu</div></div>
+    <div class="fact"><div class="k">2 km</div><div class="v">do plaży Las Yucas</div></div>
+    <div class="fact"><div class="k">Parking</div><div class="v">prywatny, bezpłatny</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="obiekt">
+  <div class="wrap split">
+    <div class="split-art reveal"><img src="img/about.jpg" alt="Jasny salon z kominkiem i dwiema sofami"></div>
+    <div class="split-copy reveal">
+      <span class="eyebrow">O domu</span>
+      <h2>Spokój zielonej urbanizacji, morze na wyciągnięcie wzroku</h2>
+      <p class="muted">Bayview stoi na wzgórzu nad Arroyo de la Miel, w spokojnej, zielonej części Benalmádeny. Z balkonu i strefy basenowej widać morze i wybrzeże - rano słońce, wieczorem światła zatoki. W środku: salon, w pełni wyposażona kuchnia ze zmywarką, piekarnikiem i mikrofalówką oraz dwie łazienki z prysznicem.</p>
+      <p class="muted">Na terenie urbanizacji czekają basen, ogród, kort do padla i squasha oraz plac zabaw dla dzieci. To dobra baza i na tydzień przy plaży, i na dłuższy pobyt na Costa del Sol - zameldujesz się, rozpakujesz i odpoczywasz.</p>
+      <div class="about-tags">
+        <span>Widok na morze</span>
+        <span>Basen i ogród</span>
+        <span>2 łazienki</span>
+        <span>Dla par i rodzin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Galeria</span>
+      <h2>Zobacz, gdzie odpoczniesz</h2>
+      <p>Jasne wnętrza, strefa basenowa i wybrzeże Costa del Sol za oknem - tak może wyglądać Twój urlop.</p>
+    </div>
+    <div class="masonry">
+      <figure class="tile reveal" data-full="img/g1.jpg"><img src="img/g1.jpg" alt="Sypialnia z kamienną ścianą i drewnianym łóżkiem"><figcaption>Sypialnia główna</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g3.jpg"><img src="img/g3.jpg" alt="Strefa basenowa wśród palm tuż przy morzu"><figcaption>Strefa basenowa przy morzu</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g2.jpg"><img src="img/g2.jpg" alt="Biała kuchnia z wyspą i drewnianym blatem"><figcaption>W pełni wyposażona kuchnia</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g5.jpg"><img src="img/g5.jpg" alt="Stolik śniadaniowy na balkonie z herbatą i rogalikiem"><figcaption>Śniadanie na balkonie</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g4.jpg"><img src="img/g4.jpg" alt="Nowoczesna łazienka z prysznicem"><figcaption>Łazienka z prysznicem</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g6.jpg"><img src="img/g6.jpg" alt="Lazurowa zatoka i klify wybrzeża"><figcaption>Zatoczki Costa del Sol w okolicy</figcaption></figure>
+      <figure class="tile reveal" data-full="img/g7.jpg"><img src="img/g7.jpg" alt="Druga sypialnia z dużym łóżkiem"><figcaption>Druga sypialnia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="udogodnienia">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Udogodnienia</span>
+      <h2>Wszystko na miejscu</h2>
+      <p>Dom jest w pełni wyposażony - przyjeżdżasz z walizką, resztą zajmuje się miejsce.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5 11.8a11 11 0 0 1 14 0"/><path d="M8.5 15.2a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></span><div><b>Bezpłatne WiFi</b><small>Także na tarasie słonecznym</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8a3 3 0 0 1 3-3h8"/><path d="M3 12h11"/><path d="M18 3v7m-2-7v3a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M18 12v9"/></svg></span><div><b>Wyposażona kuchnia</b><small>Zmywarka, piekarnik, mikrofalówka</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2"/><path d="M3 12h13a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M9 20l-1 1m4-1l-1 1m4-1l-1 1"/></svg></span><div><b>Dwie łazienki</b><small>Prysznic i suszarka do włosów</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></span><div><b>Balkon z widokiem na morze</b><small>Poranna kawa nad zatoką</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2-3 4-4 6-4s4 1 6 4M2 20h20M12 11V4m0 0-3 3m3-3 3 3"/></svg></span><div><b>Basen na terenie urbanizacji</b><small>Z widokiem na morze i wybrzeże</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3 12h18"/></svg></span><div><b>Kort do padla i squasha</b><small>Na terenie urbanizacji</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-6h14v6M19 13a4 4 0 0 0-4-4H5"/><circle cx="8" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span><div><b>Bezpłatny parking prywatny</b><small>Na miejscu, bez szukania miejsca</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c4-1 6-4 6-9 0-3 2-5 5-5M21 21c-2 0-5-1-7-4M12 11c0-3 2-6 6-7"/></svg></span><div><b>Ogród</b><small>Zieleń i cień na upalne popołudnia</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-2a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v2"/><path d="M3 18h13M6 13V9a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3M19 7v8"/><circle cx="19" cy="5" r="1.4"/></svg></span><div><b>Plac zabaw dla dzieci</b><small>Bezpiecznie, na terenie urbanizacji</small></div></div>
+      <div class="amen reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Telewizja kablowa</b><small>Wieczory bez nudy</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="lokalizacja">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lokalizacja</span>
+      <h2>Wzgórze nad Arroyo de la Miel</h2>
+      <p>Spokojna urbanizacja z widokiem na zatokę - a plaże, promenada i atrakcje Benalmádeny kilka minut dalej.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-map reveal">
+        <iframe title="Mapa - Bayview, Benalmádena" src="https://maps.google.com/maps?q=36.6025824,-4.5544066&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="reveal">
+        <ul class="loc-list">
+          <li><span class="place">Plaża Las Yucas <small>piaszczysta plaża Benalmádeny</small></span><span class="dist">ok. 2 km</span></li>
+          <li><span class="place">Stupa Benalmádena <small>punkt widokowy nad wybrzeżem</small></span><span class="dist">ok. 25 min pieszo</span></li>
+          <li><span class="place">Arroyo de la Miel <small>sklepy, restauracje, kolejka podmiejska</small></span><span class="dist">ta sama dzielnica</span></li>
+          <li><span class="place">Lotnisko Malaga <small>bezpośredni dojazd autem</small></span><span class="dist">ok. 15 km</span></li>
+        </ul>
+        <p class="loc-note">Adres: Calle Monterrey, Arroyo de la Miel, 29631 Benalmádena (Hiszpania).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="opinie">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Opinie gości</span>
+      <h2>Goście oceniają Bayview wysoko</h2>
+      <p>Ocena pochodzi z profilu obiektu w serwisie Booking.com.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal"><div class="big">8,5</div><div class="scale">/ 10</div><div class="lab">Ocena gości w Booking</div><div class="sub">dom wakacyjny Bayview, Benalmádena</div></div>
+    </div>
+    <p class="rev-foot">W opiniach gości najczęściej wraca to samo: widok na morze i strefa basenowa wśród zieleni. Zobacz wolne terminy i przekonaj się na miejscu.</p>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="book" id="rezerwacja">
+  <div class="wrap">
+    <div class="book-card reveal">
+      <span class="eyebrow">Rezerwacja</span>
+      <h2>Zaplanuj pobyt nad zatoką</h2>
+      <p>Terminy i ceny znajdziesz w profilu Bayview na Booking.com - rezerwacja zajmuje kilka minut i od razu dostajesz potwierdzenie.</p>
+      <div class="book-actions">
+        <a class="btn btn-accent" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">Zobacz terminy w Booking <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#lokalizacja">Jak dojechać</a>
+      </div>
+      <p class="book-direct">Najlepsze terminy wakacyjne na Costa del Sol znikają pierwsze - <b>im wcześniej, tym większy wybór</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:.3em 0 .7em">Masz pytania o pobyt?</h2>
+      <ul class="contact-info">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><div class="lbl">Adres</div><div class="val">Calle Monterrey, Arroyo de la Miel<br>29631 Benalmádena, Hiszpania</div></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><div class="lbl">Rezerwacje i pytania</div><a class="val" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">przez profil Bayview w Booking.com</a></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><div class="lbl">Nawigacja</div><a class="val" href="https://www.google.com/maps/place/Bayview+S.L./@36.6025824,-4.5544066,17z" target="_blank" rel="noopener">Zobacz w Google Maps</a></div></li>
+      </ul>
+      <div class="hero-actions" style="margin-top:30px">
+        <a class="btn btn-accent" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">Zobacz wolne terminy <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="split-art reveal"><img src="img/building.jpg" alt="Panorama wybrzeża Costa del Sol z górami w tle"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="name">Bayview</div>
+        <p>Dom wakacyjny z widokiem na morze w zielonej urbanizacji nad Arroyo de la Miel, Benalmádena.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#obiekt">O domu</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#udogodnienia">Udogodnienia</a>
+        <a href="#lokalizacja">Lokalizacja</a>
+        <a href="#rezerwacja">Rezerwacja</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Bayview · Calle Monterrey, Arroyo de la Miel, Benalmádena</span>
+      <span>Projekt strony: Krzysztof Brzeziński</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-reserve">
+  <a class="btn btn-accent" href="https://www.booking.com/hotel/es/bayview-lux-arroyo-de-la-miel-holiday-dream-with-sea-views-and-pool.html" target="_blank" rel="noopener">Sprawdź dostępność</a>
+</div>
+
+<div class="lb" id="lb"><span class="lb-close">×</span><img src="" alt=""></div>
+
+<script>
+// header scroll
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+// mobile menu
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+// reveal
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// lightbox
+const lb=document.getElementById('lb'),lbimg=lb.querySelector('img');
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{lbimg.src=t.dataset.full;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+/* === licznik otwarć demo (buy-signal) + geo === */
+(function(){try{
+if(String(location.protocol).indexOf('http')!==0)return;
+try{if(/[?&#]team=1/.test(location.search+location.hash)){localStorage.setItem('nb_team','1');}}catch(e){}
+try{if(localStorage.getItem('nb_team')==='1')return;}catch(e){}
+if((document.referrer||'').indexOf('crm-newbeginning')>-1)return;
+if(sessionStorage.getItem('_dv'))return;sessionStorage.setItem('_dv','1');
+var seg=(location.pathname.split('/').filter(Boolean)[0])||'';
+var base=location.origin+(seg?('/'+seg):'');
+var ua='';try{ua=(navigator.userAgent||'').slice(0,300);}catch(e){}
+var EP='https://zngfubfinbojfgaxdrbf.supabase.co/rest/v1/demo_views';
+var KEY='sb_publishable_MWwoyGlSCWnJ4awtOPF0ow_ZVS0Y8qK';
+function send(g){try{fetch(EP,{method:'POST',keepalive:true,
+headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Prefer':'return=minimal'},
+body:JSON.stringify({demo_url:base,page:location.pathname,referrer:(document.referrer||null),
+user_agent:(ua||null),ip:(g&&g.ip)||null,country:(g&&g.cc)||null,city:(g&&g.city)||null})
+}).catch(function(){});}catch(e){}}
+var done=false;function once(g){if(done)return;done=true;send(g);}
+try{var t=setTimeout(function(){once(null);},1500);
+fetch('https://ipwho.is/?fields=ip,success,country_code,city',{cache:'no-store'})
+.then(function(r){return r.json();})
+.then(function(d){clearTimeout(t);once(d&&d.success!==false?{ip:d.ip,cc:d.country_code,city:d.city}:null);})
+.catch(function(){clearTimeout(t);once(null);});}catch(e){once(null);}
+}catch(e){}})();
+</script>
+</body>
+</html>
